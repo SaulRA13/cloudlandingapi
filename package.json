@@ -1,0 +1,16 @@
+{
+  "name": "myapp",
+  "version": "1.0.0",
+  "description": "API de contenido para página de aterrizaje",
+  "main": "Program.cs",
+  "scripts": {
+    "start": "dotnet run"
+  },
+  "keywords": [
+    "asp.net",
+    "c#",
+    "backend"
+  ],
+  "author": "Tu Nombre",
+  "license": "ISC"
+}
