@@ -1,34 +1,51 @@
-
 using Google.Cloud.Firestore;
-using System.Threading.Tasks;
+using myapp.Models;
 
 namespace myapp.Services
 {
     public class FirestoreService
     {
-        private readonly FirestoreDb _firestoreDb;
-        private const string CollectionName = "content";
-        private const string DocumentName = "landingPage";
+        private readonly FirestoreDb _db;
+        private const string ContentCollection = "content";
+        private const string UsersCollection = "users";
 
         public FirestoreService(string projectId)
         {
-            _firestoreDb = FirestoreDb.Create(projectId);
+            _db = FirestoreDb.Create(projectId);
         }
 
-        public async Task<object> GetContentAsync()
+        // ====== Content Methods ======
+        public async Task<Dictionary<string, object>?> GetContentAsync()
         {
-            var document = await _firestoreDb.Collection(CollectionName).Document(DocumentName).GetSnapshotAsync();
-            if (document.Exists)
+            DocumentReference docRef = _db.Collection(ContentCollection).Document("landingPage");
+            DocumentSnapshot snapshot = await docRef.GetSnapshotAsync();
+            return snapshot.Exists ? snapshot.ToDictionary() : null;
+        }
+
+        public async Task UpdateContentAsync(Dictionary<string, object> content)
+        {
+            DocumentReference docRef = _db.Collection(ContentCollection).Document("landingPage");
+            await docRef.SetAsync(content, SetOptions.MergeAll);
+        }
+
+        // ====== User Methods ======
+        public async Task<User?> GetUserByUsernameAsync(string username)
+        {
+            CollectionReference usersRef = _db.Collection(UsersCollection);
+            Query query = usersRef.WhereEqualTo(nameof(User.Username), username);
+            QuerySnapshot snapshot = await query.GetSnapshotAsync();
+
+            if (snapshot.Count == 0)
             {
-                return document.ToDictionary();
+                return null;
             }
-            return null;
+
+            return snapshot.Documents[0].ConvertTo<User>();
         }
 
-        public async Task UpdateContentAsync(object content)
+        public async Task RegisterUserAsync(User user)
         {
-            var documentRef = _firestoreDb.Collection(CollectionName).Document(DocumentName);
-            await documentRef.SetAsync(content);
+            await _db.Collection(UsersCollection).AddAsync(user);
         }
     }
 }

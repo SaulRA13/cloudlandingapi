@@ -59,3 +59,4 @@
 /home/user/cloudlandingapi/obj/Debug/net9.0/myapp.csproj.AssemblyReference.cache
 /home/user/cloudlandingapi/obj/Debug/net9.0/myapp.csproj.Up2Date
 /home/user/cloudlandingapi/obj/Debug/net9.0/myapp.sourcelink.json
+/home/user/cloudlandingapi/bin/Debug/net9.0/BCrypt.Net-Next.dll

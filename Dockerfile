@@ -1,24 +1,28 @@
-# Utiliza una imagen base de .NET SDK para la compilación
+# Etapa 1: Compilación
+# Utiliza la imagen del SDK de .NET 8 para compilar la aplicación
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
-WORKDIR /app
+WORKDIR /source
 
-# Copia los archivos del proyecto y restaura las dependencias
-COPY *.csproj ./
+# Copia el archivo del proyecto y restaura las dependencias primero
+# Esto aprovecha el almacenamiento en caché de capas de Docker
+COPY *.csproj .
 RUN dotnet restore
 
-# Copia el resto de los archivos y compila la aplicación
-COPY . ./
+# Copia el resto del código fuente y compila la aplicación
+COPY . .
 RUN dotnet publish -c Release -o /app/publish
 
-# Utiliza una imagen base de ASP.NET Core para la ejecución
-FROM mcr.microsoft.com/dotnet/aspnet:8.0
+# Etapa 2: Ejecución
+# Utiliza la imagen de runtime de ASP.NET 8, que es más ligera
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
 WORKDIR /app
 
-# Copia la aplicación compilada desde la etapa de compilación
+# Copia la salida de la compilación desde la etapa de "build"
 COPY --from=build /app/publish .
 
-# Expone el puerto 8080
+# Expone el puerto 8080. Cloud Run enviará las solicitudes a este puerto.
 EXPOSE 8080
 
-# Define el punto de entrada de la aplicación
+# Define el punto de entrada para ejecutar la aplicación
+# Reemplaza 'myapp' con el nombre real de tu ensamblado si es diferente
 ENTRYPOINT ["dotnet", "myapp.dll"]

@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "//9zOls/28Y=",
+  "dgSpecHash": "9sFguPDBOJw=",
   "success": true,
   "projectFilePath": "/home/user/cloudlandingapi/myapp.csproj",
   "expectedPackageFiles": [
+    "/home/user/.nuget/packages/bcrypt.net-next/4.1.0/bcrypt.net-next.4.1.0.nupkg.sha512",
     "/home/user/.nuget/packages/google.api.commonprotos/2.17.0/google.api.commonprotos.2.17.0.nupkg.sha512",
     "/home/user/.nuget/packages/google.api.gax/4.12.1/google.api.gax.4.12.1.nupkg.sha512",
     "/home/user/.nuget/packages/google.api.gax.grpc/4.12.1/google.api.gax.grpc.4.12.1.nupkg.sha512",

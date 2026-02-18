@@ -2,24 +2,46 @@
 
 ## Visión General
 
-Este proyecto consiste en la creación de un backend utilizando C# y .NET 10 para una aplicación web. El backend será una API web de ASP.NET Core diseñada para ser desplegada como un servicio serverless en Google Cloud Run. La API gestionará el contenido de una página de aterrizaje y estará equipada con un sistema de autenticación basado en JWT para proteger las rutas de modificación de contenido.
+Este proyecto consiste en la creación de un backend utilizando C# y .NET para una aplicación web. El backend es una API web de ASP.NET Core diseñada para ser desplegada como un servicio serverless en Google Cloud Run. La API gestiona el contenido de una página de aterrizaje y utiliza Cloud Firestore como su base de datos principal. La autenticación se maneja a través de un sistema de registro e inicio de sesión basado en JWT, con los datos de los usuarios almacenados de forma segura en Firestore.
 
-## Componentes Clave
+## Componentes y Funcionalidades Implementadas
 
-- **API de Contenido**: Un endpoint público que devuelve el contenido de la página de aterrizaje.
-- **API de Autenticación**: Un endpoint que permite a los administradores iniciar sesión y obtener un token JWT.
-- **API de Actualización de Contenido**: Un endpoint protegido que permite a los administradores modificar el contenido de la página de aterrizaje.
+- **API de Contenido (`GET /api/content`)**: Un endpoint público que devuelve el contenido de la página de aterrizaje desde la colección `content` en Firestore.
+- **API de Actualización de Contenido (`PUT /api/content`)**: Un endpoint protegido por JWT que permite a los administradores modificar el contenido de la página.
+- **Base de Datos NoSQL**: Integración completa con Cloud Firestore para el almacenamiento de datos de contenido y de usuarios.
+- **Servicio de Base de Datos (`FirestoreService`)**: Una clase de servicio dedicada que centraliza toda la lógica de interacción con Firestore.
+- **Configuración de Proyecto**: La aplicación está configurada para conectarse al proyecto de Firebase/Google Cloud especificado (`studio-2660197431-22495`).
+- **Autenticación JWT**: Configuración de la generación y validación de JSON Web Tokens para proteger endpoints.
 
-## Estructura del Proyecto
+---
 
-El proyecto seguirá una estructura estándar de ASP.NET Core, con controladores para gestionar las rutas de la API, un archivo `content.json` para la persistencia de datos y un `Dockerfile` para la contenedorización de la aplicación.
+## Plan Actual: Refactor de Autenticación con Firestore
 
-## Pasos de Implementación
+La tarea actual es migrar el sistema de autenticación, que anteriormente dependía de variables de entorno estáticas, a un sistema dinámico basado en Firestore. Esto permitirá el registro de múltiples usuarios y un inicio de sesión seguro.
 
-1. **Crear `content.json`**: Definir la estructura inicial del contenido de la página de aterrizaje.
-2. **Crear `Dockerfile`**: Definir el entorno contenedorizado para la aplicación.
-3. **Crear `package.json`**: Declarar los metadatos y dependencias del proyecto.
-4. **Crear `ContentController.cs`**: Implementar la lógica para el endpoint `/api/content`.
-5. **Crear `AuthController.cs`**: Implementar la lógica para el endpoint `/api/auth/login`.
-6. **Actualizar `Program.cs`**: Integrar los nuevos servicios y configuraciones en la aplicación.
-7. **Instalar Dependencias**: Añadir los paquetes NuGet necesarios para la autenticación JWT.
+### Pasos a Seguir:
+
+1.  **Modelo de Usuario**:
+    *   Crear un nuevo modelo `User.cs` que defina la estructura de los datos de un usuario en Firestore, incluyendo `Username` y un `PasswordHash` para almacenar la contraseña de forma segura.
+
+2.  **Servicio de Base de Datos (`FirestoreService`)**:
+    *   Extender el `FirestoreService` para incluir métodos que gestionen usuarios:
+        *   `GetUserByUsernameAsync(string username)`: Para buscar un usuario por su nombre.
+        *   `RegisterUserAsync(User user)`: Para añadir un nuevo usuario a la colección `users` en Firestore.
+
+3.  **Hashing de Contraseñas**:
+    *   Integrar una librería de hashing de contraseñas (`BCrypt.Net-Next`) para asegurar que las contraseñas nunca se guarden en texto plano.
+    *   Añadir el paquete NuGet correspondiente al proyecto.
+
+4.  **Controlador de Autenticación (`AuthController`)**:
+    *   **Endpoint de Registro (`POST /api/auth/register`)**:
+        *   Crear un nuevo endpoint que acepte un nombre de usuario y una contraseña.
+        *   Verificará si el usuario ya existe usando `GetUserByUsernameAsync`.
+        *   Hará un hash de la contraseña.
+        *   Guardará el nuevo usuario en Firestore usando `RegisterUserAsync`.
+    *   **Endpoint de Inicio de Sesión (`POST /api/auth/login`)**:
+        *   Modificar el endpoint existente.
+        *   Buscará al usuario por su nombre de usuario.
+        *   Verificará la contraseña proporcionada contra el hash almacenado usando BCrypt.
+        *   Si la verificación es exitosa, generará y devolverá un token JWT.
+        *   Si no, devolverá un error `Unauthorized`.
