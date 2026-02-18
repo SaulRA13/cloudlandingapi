@@ -12,5 +12,8 @@
     "backend"
   ],
   "author": "Tu Nombre",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "dotnet": "^1.1.4"
+  }
 }

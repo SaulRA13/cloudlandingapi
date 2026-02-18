@@ -1,0 +1,73 @@
+# ============================================
+# CREDENCIALES Y SECRETOS (CRÍTICO)
+# ============================================
+credentials.json
+*.json.key
+service-account-key.json
+.env
+.env.local
+.env.*.local
+
+# ============================================
+# CONFIGURACIÓN SENSIBLE
+# ============================================
+appsettings.Development.json
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.Example.json
+
+# ============================================
+# BUILD Y OBJETOS COMPILADOS (.NET)
+# ============================================
+bin/
+obj/
+.vs/
+*.dll
+*.exe
+*.pdb
+*.nupkg
+*.snupkg
+.vscode/
+
+# ============================================
+# NODE/NPM
+# ============================================
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# ============================================
+# IDE Y EDITORES
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# ============================================
+# ARCHIVOS TEMPORALES
+# ============================================
+*.tmp
+*.bak
+*.cache
+*.log
+
+# ============================================
+# FIRESTORE EMULATOR
+# ============================================
+.firebaserc
+firebase-debug.log
+
+# ============================================
+# OTROS ARCHIVOS PRIVADOS
+# ============================================
+secrets/
+private/
+*.pem
+*.key
+*.crt
