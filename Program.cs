@@ -60,7 +60,11 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowSpecificOrigin",
         builder =>
         {
-            builder.WithOrigins("http://localhost:9003")
+            builder.WithOrigins(
+                "http://localhost:9003",
+                "http://localhost:3000",
+                "http://localhost:3001"
+                )
                    .AllowAnyHeader()
                    .AllowAnyMethod();
         });
