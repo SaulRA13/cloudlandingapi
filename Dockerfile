@@ -1,6 +1,6 @@
 # Etapa 1: Compilación
-# Utiliza la imagen del SDK de .NET 8 para compilar la aplicación
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+# Utiliza la imagen del SDK de .NET 9 para compilar la aplicación
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 WORKDIR /source
 
 # Copia el archivo del proyecto y restaura las dependencias primero
@@ -10,11 +10,11 @@ RUN dotnet restore
 
 # Copia el resto del código fuente y compila la aplicación
 COPY . .
-RUN dotnet publish -c Release -o /app/publish
+RUN dotnet publish myapp.csproj -c Release -o /app/publish
 
 # Etapa 2: Ejecución
-# Utiliza la imagen de runtime de ASP.NET 8, que es más ligera
-FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
+# Utiliza la imagen de runtime de ASP.NET 9, que es más ligera
+FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS final
 WORKDIR /app
 
 # Copia la salida de la compilación desde la etapa de "build"

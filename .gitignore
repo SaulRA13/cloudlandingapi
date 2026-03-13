@@ -71,3 +71,5 @@ private/
 *.pem
 *.key
 *.crt
+*.cer
+myapp.sourcelink.json

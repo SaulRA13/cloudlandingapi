@@ -63,7 +63,9 @@ builder.Services.AddCors(options =>
             builder.WithOrigins(
                 "http://localhost:9003",
                 "http://localhost:3000",
-                "http://localhost:3001"
+                "http://localhost:3001",
+                "https://studio-2660197431-22495.web.app",
+                "https://anii.ilu7ion.com"
                 )
                    .AllowAnyHeader()
                    .AllowAnyMethod();
