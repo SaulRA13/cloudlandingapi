@@ -22,6 +22,9 @@ if (string.IsNullOrEmpty(projectId))
 }
 builder.Services.AddSingleton(new FirestoreService(projectId));
 
+// Add Notification Service (Telegram)
+builder.Services.AddHttpClient<NotificationService>();
+
 
 // Configure JWT Authentication
 var jwtSecret = builder.Configuration["JWT_SECRET"];
