@@ -22,6 +22,7 @@ namespace myapp.Controllers
         {
             public string Activity { get; set; } = string.Empty;
             public string Subcategory { get; set; } = string.Empty;
+            public string Day { get; set; } = string.Empty;
             public string PickupTime { get; set; } = string.Empty;
             public string Notes { get; set; } = string.Empty;
         }
@@ -38,6 +39,7 @@ namespace myapp.Controllers
             public string Id { get; set; } = string.Empty;
             public string Activity { get; set; } = string.Empty;
             public string Subcategory { get; set; } = string.Empty;
+            public string Day { get; set; } = string.Empty;
             public string PickupTime { get; set; } = string.Empty;
             public string Notes { get; set; } = string.Empty;
             public string Status { get; set; } = string.Empty;
@@ -48,6 +50,7 @@ namespace myapp.Controllers
                 Id = model.Id,
                 Activity = model.Activity,
                 Subcategory = model.Subcategory,
+                Day = model.Day,
                 PickupTime = model.PickupTime,
                 Notes = model.Notes,
                 Status = model.Status,
@@ -58,15 +61,16 @@ namespace myapp.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateDateRequest([FromBody] DateRequestInput input)
         {
-            if (string.IsNullOrEmpty(input.Activity) || string.IsNullOrEmpty(input.PickupTime))
+            if (string.IsNullOrEmpty(input.Activity) || string.IsNullOrEmpty(input.Day) || string.IsNullOrEmpty(input.PickupTime))
             {
-                return BadRequest("Activity and pickup time are required.");
+                return BadRequest("Activity, day and pickup time are required.");
             }
 
             var dateRequest = new DateRequest
             {
                 Activity = input.Activity,
                 Subcategory = input.Subcategory,
+                Day = input.Day,
                 PickupTime = input.PickupTime,
                 Notes = input.Notes,
             };

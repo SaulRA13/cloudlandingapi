@@ -15,6 +15,9 @@ namespace myapp.Models
         public string Subcategory { get; set; } = string.Empty;
 
         [FirestoreProperty]
+        public string Day { get; set; } = string.Empty;
+
+        [FirestoreProperty]
         public string PickupTime { get; set; } = string.Empty;
 
         [FirestoreProperty]
